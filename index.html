@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#FFF5E2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GainTrack">
+  <meta name="format-detection" content="telephone=no">
+  <title>GainTrack</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-loading" data-theme="sun" data-mode="light" data-appearance="light">
+  <div class="launch-screen" id="launchScreen" aria-hidden="true">
+    <div class="launch-orbit">
+      <span class="launch-dot dot-one"></span>
+      <span class="launch-dot dot-two"></span>
+      <span class="launch-dot dot-three"></span>
+      <div class="launch-mark">G</div>
+    </div>
+    <strong>GainTrack</strong>
+    <p>Preparing your day</p>
+  </div>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="profile-wrap">
+        <div class="avatar"><img id="headerProfileImage" data-profile-image src="assets/kamran_profile.jpg" alt="Kamran profile picture"></div>
+        <div>
+          <p class="eyebrow" id="greeting">Good evening!</p>
+          <h1>Kamran</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="calendarButton" aria-label="Go to today">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+        </button>
+        <button class="icon-button streak-button" id="streakButton" aria-label="Open diet streaks">
+          <img class="streak-button-image" src="assets/streak_fire.png" alt="" aria-hidden="true">
+          <span class="streak-badge" id="streakBadge" hidden>0</span>
+        </button>
+        <button class="icon-button" id="themeButton" aria-label="Change theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" data-page="home">
+        <article class="hero-card">
+          <div>
+            <p class="hero-label"><span class="spark">✦</span> Daily intake</p>
+            <h2>Your Weekly<br>Progress</h2>
+            <p class="hero-sub" id="heroSub">Keep your meals steady</p>
+          </div>
+          <div class="progress-ring" id="progressRing" role="img" aria-label="Weekly meal progress">
+            <div class="ring-center"><strong id="progressDays">0</strong><span>meals</span></div>
+          </div>
+        </article>
+
+        <section class="metric-grid">
+          <article class="metric-card tappable" id="stepsCard" tabindex="0">
+            <div class="metric-top"><span>Steps</span><span class="metric-icon steps-icon">👟</span></div>
+            <strong><span id="stepsValue">0</span><small> steps</small></strong>
+            <div class="tiny-progress"><span id="stepsProgress"></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Water</span><span class="metric-icon water-icon">💧</span></div>
+            <div class="water-row">
+              <button class="mini-control" id="waterMinus" aria-label="Remove one glass">−</button>
+              <strong><span id="waterValue">0</span><small> glasses</small></strong>
+              <button class="mini-control" id="waterPlus" aria-label="Add one glass">+</button>
+            </div>
+            <div class="tiny-progress"><span id="waterProgress"></span></div>
+          </article>
+        </section>
+
+        <section class="date-card">
+          <div class="date-header">
+            <div>
+              <p class="eyebrow">Meal calendar</p>
+              <h3 id="monthLabel">July 2026</h3>
+            </div>
+            <div class="date-arrows">
+              <button class="small-circle" id="previousWeek" aria-label="Previous week">‹</button>
+              <button class="small-circle" id="nextWeek" aria-label="Next week">›</button>
+            </div>
+          </div>
+          <div class="week-strip" id="weekStrip"></div>
+        </section>
+
+        <section class="daily-summary">
+          <div>
+            <p class="eyebrow" id="selectedDateLabel">Today</p>
+            <h3><span id="todayCalories">0</span> of <span id="targetCalories">2600</span> kcal</h3>
+          </div>
+          <div class="summary-pill"><span id="proteinTotal">0</span>g protein</div>
+        </section>
+
+        <article class="smart-card" id="smartCard">
+          <div class="smart-icon">✨</div>
+          <div>
+            <p class="eyebrow">Smart suggestion</p>
+            <strong id="smartTitle">Start with breakfast</strong>
+            <p id="smartText">Log meals as you eat. Your total updates automatically.</p>
+          </div>
+        </article>
+
+        <section class="meal-list" id="mealList"></section>
+      </section>
+
+      <section class="page" data-page="progress">
+        <header class="page-title-row">
+          <div>
+            <p class="eyebrow">Weekly overview</p>
+            <h2>Progress</h2>
+          </div>
+          <button class="icon-button" id="progressMenu" aria-label="Progress settings">•••</button>
+        </header>
+
+        <article class="stats-card calorie-stat">
+          <div class="stat-heading">
+            <div><p>Calories</p><strong id="weeklyAverage">0</strong><span> kcal average</span></div>
+            <span>Target: <b id="statsTarget">2600</b></span>
+          </div>
+          <div class="bar-chart" id="barChart"></div>
+        </article>
+
+        <section class="stats-grid">
+          <article class="stats-mini-card">
+            <div class="stats-icon">🍗</div>
+            <p>Protein</p>
+            <strong><span id="proteinAverage">0</span>g</strong>
+            <small>daily average</small>
+          </article>
+          <article class="stats-mini-card">
+            <div class="stats-icon">🔥</div>
+            <p>Meals logged</p>
+            <strong id="mealsLogged">0</strong>
+            <small>this week</small>
+          </article>
+          <article class="stats-mini-card">
+            <div class="stats-icon">⚖️</div>
+            <p>Weight</p>
+            <strong><span id="latestWeight">52</span> kg</strong>
+            <button class="text-button" id="logWeight">Log Sunday weight</button>
+          </article>
+          <article class="stats-mini-card">
+            <div class="stats-icon">💧</div>
+            <p>Water</p>
+            <strong><span id="waterAverage">0</span></strong>
+            <small>glasses average</small>
+          </article>
+        </section>
+
+        <article class="insight-card">
+          <div>
+            <p class="eyebrow">Two week rule</p>
+            <h3>Weight not increasing?</h3>
+            <p>Add one banana shake, or one extra roti with lunch and dinner.</p>
+          </div>
+          <span>↗</span>
+        </article>
+      </section>
+
+      <section class="page" data-page="plan">
+        <header class="page-title-row">
+          <div>
+            <p class="eyebrow" id="planPageSubtitle">Your complete weekly menu</p>
+            <h2 id="planPageTitle">Kamran Weight Gain Plan</h2>
+          </div>
+          <button class="icon-button" id="shoppingButton" aria-label="Open shopping list">🛒</button>
+        </header>
+        <div class="plan-days" id="planDays"></div>
+      </section>
+
+      <section class="page" data-page="settings">
+        <header class="page-title-row">
+          <div>
+            <p class="eyebrow">Make it yours</p>
+            <h2>Settings</h2>
+          </div>
+        </header>
+
+        <section class="settings-group diet-plan-settings-group plan-summary-only">
+          <h3>Active diet plan</h3>
+          <div class="diet-plan-setting">
+            <div class="diet-plan-badge">🍽️</div>
+            <div class="diet-plan-setting-copy">
+              <strong id="currentPlanName">Kamran Weight Gain Plan</strong>
+              <small id="currentPlanSummary">Weekly meals and daily targets</small>
+            </div>
+          </div>
+          <button class="wide-button primary-wide-button" id="editDietPlan" type="button" hidden>Create or edit diet plan</button>
+          <button class="wide-button subtle-wide-button" id="starterPlanButton" type="button" hidden>Use starter plan</button>
+          <p class="settings-note">Use the centre plus button to create, import, or edit a diet plan.</p>
+        </section>
+
+        <section class="settings-group profile-settings-group">
+          <h3>Profile picture</h3>
+          <div class="profile-setting">
+            <div class="settings-avatar"><img id="settingsProfileImage" data-profile-image src="assets/kamran_profile.jpg" alt="Current profile picture"></div>
+            <div class="profile-setting-copy">
+              <strong>Your photo</strong>
+              <small>Choose a picture, drag it into position, then zoom and crop it.</small>
+            </div>
+            <label class="profile-photo-button">Choose photo<input id="profilePhotoInput" type="file" accept="image/*"></label>
+          </div>
+          <button class="profile-reset-button" id="resetProfilePhoto" type="button">Use original photo</button>
+        </section>
+
+        <section class="settings-group">
+          <h3>Daily goals</h3>
+          <label class="setting-row">
+            <span><strong>Calorie target</strong><small>Editable any time</small></span>
+            <input id="calorieGoalInput" type="number" inputmode="numeric" min="1200" max="5000" step="50">
+          </label>
+          <label class="setting-row">
+            <span><strong>Step target</strong><small>Manual in this web version</small></span>
+            <input id="stepGoalInput" type="number" inputmode="numeric" min="1000" max="30000" step="500">
+          </label>
+          <label class="setting-row">
+            <span><strong>Water target</strong><small>Glasses per day</small></span>
+            <input id="waterGoalInput" type="number" inputmode="numeric" min="1" max="20">
+          </label>
+          <label class="setting-row">
+            <span><strong>Protein target</strong><small>Suggested range, 80 to 95g</small></span>
+            <input id="proteinGoalInput" type="number" inputmode="numeric" min="30" max="250">
+          </label>
+        </section>
+
+        <section class="settings-group">
+          <h3>Appearance</h3>
+          <div class="appearance-grid" id="appearanceGrid">
+            <button data-appearance="light" type="button" aria-label="Use light mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+              <span>Light</span>
+            </button>
+            <button data-appearance="dark" type="button" aria-label="Use dark mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"></path></svg>
+              <span>Dark</span>
+            </button>
+            <button data-appearance="auto" type="button" aria-label="Follow iPhone appearance">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+              <span>Auto</span>
+            </button>
+          </div>
+
+          <h3 class="theme-subtitle">Color palette</h3>
+          <div class="theme-grid palette-theme-grid" id="themeGrid">
+            <button data-theme="sun" type="button" aria-label="Use orange and yellow palette">
+              <span class="palette-strip"><i style="background:#EA6113"></i><i style="background:#F88F22"></i><i style="background:#FBB931"></i><i style="background:#FFE3B3"></i></span><b>Orange</b>
+            </button>
+            <button data-theme="forest" type="button" aria-label="Use green palette">
+              <span class="palette-strip"><i style="background:#051F20"></i><i style="background:#235347"></i><i style="background:#8EB69B"></i><i style="background:#DAF1DE"></i></span><b>Green</b>
+            </button>
+            <button data-theme="ocean" type="button" aria-label="Use blue palette">
+              <span class="palette-strip"><i style="background:#071B2B"></i><i style="background:#164B73"></i><i style="background:#4F9CD3"></i><i style="background:#D8EEFF"></i></span><b>Blue</b>
+            </button>
+            <button data-theme="violet" type="button" aria-label="Use purple palette">
+              <span class="palette-strip"><i style="background:#211330"></i><i style="background:#5C2F78"></i><i style="background:#A875CE"></i><i style="background:#F0E1FA"></i></span><b>Purple</b>
+            </button>
+            <button data-theme="onyx" type="button" aria-label="Use black palette">
+              <span class="palette-strip"><i style="background:#080909"></i><i style="background:#2A2D2D"></i><i style="background:#8F9494"></i><i style="background:#F1F3F3"></i></span><b>Black</b>
+            </button>
+            <button data-theme="pearl" type="button" aria-label="Use white palette">
+              <span class="palette-strip"><i style="background:#34383C"></i><i style="background:#8D959C"></i><i style="background:#E8ECEF"></i><i style="background:#FFFFFF"></i></span><b>White</b>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <h3>Data</h3>
+          <button class="wide-button" id="exportData">Export backup</button>
+          <label class="wide-button file-label">Import backup<input id="importData" type="file" accept="application/json"></label>
+          <button class="wide-button danger" id="resetData">Reset all progress</button>
+        </section>
+
+        <section class="settings-group install-help">
+          <h3>Add to iPhone Home Screen</h3>
+          <p>Open this site in Safari, tap Share, then tap Add to Home Screen.</p>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <div class="nav-glass-sheen" aria-hidden="true"></div>
+      <div class="nav-lens" aria-hidden="true"></div>
+      <button class="nav-item active" data-nav="home" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.8 12 3.7l8.5 7.1v9.1a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1Z"></path></svg>
+        <small>Home</small>
+      </button>
+      <button class="nav-item" data-nav="progress" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>
+        <small>Progress</small>
+      </button>
+      <button class="nav-add" id="quickAdd" aria-label="Create, import, or edit diet plan" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+      <button class="nav-item" data-nav="plan" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9Z"></path></svg>
+        <small>Plan</small>
+      </button>
+      <button class="nav-item" data-nav="settings" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"></path></svg>
+        <small>Settings</small>
+      </button>
+    </nav>
+  </div>
+
+  <input id="dietFileInput" type="file" accept=".txt,.md,.markdown,.csv,.json,text/plain,text/markdown,text/csv,application/json" hidden>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-handle"></div>
+      <header><h2 id="modalTitle">Edit</h2><button class="close-button" id="closeModal" aria-label="Close">×</button></header>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

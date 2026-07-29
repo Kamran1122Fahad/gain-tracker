@@ -1,0 +1,32 @@
+Deploy GainTrack on Vercel
+
+Easy method using Vercel Drop
+
+1. Extract the downloaded ZIP file.
+2. Open the extracted GainTrack Streak Palettes PWA folder and confirm that index.html, app.js, styles.css, sw.js, and manifest.webmanifest are inside it.
+3. Sign in to Vercel and open Vercel Drop.
+4. Drag the complete extracted app folder into the upload area.
+5. Enter a project name, such as gaintrack kamran, and start the deployment.
+6. Open the live Vercel address in iPhone Safari, tap Share, then tap Add to Home Screen.
+
+Deploy using Terminal instead
+
+1. Install the Vercel command line tool:
+
+npm install --global vercel
+
+2. Open Terminal inside the extracted app folder.
+3. Run:
+
+vercel --prod
+
+4. Sign in when asked and accept the suggested project settings.
+5. Vercel will return the live production address.
+
+Updating the app later
+
+Keep the same Vercel project connected to the same folder. Replace the old app files with the updated files, then run vercel --prod again from that folder.
+
+Important
+
+Upload the app folder that directly contains index.html. Do not upload a parent folder that contains another copy of the app folder.
